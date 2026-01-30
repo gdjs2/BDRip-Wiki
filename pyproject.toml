@@ -1,0 +1,39 @@
+[project]
+name = "bdrip-wiki"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ffmpeg-python>=0.2.0",
+    "flet>=0.80.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ffmpeg]
+# path = "ffmpeg"
+
+[tool.logging]
+level = "INFO"
+dest = "test.log"
+
+[tool.bdrip-wiki]
+input_file = "*.mkv"
+output_dir = "./outputs"
+# pass_log_dir = ""
+output_format = "matroska"
+capture_stderr = true
+capture_stdout = true
+capture_dir = "./ffmpeg_logs"
+
+[[tool.bdrip-wiki.encoders]]
+codec = "libx264"
+bitrate = 12880000
+preset = "veryfast"
+
+[[tool.bdrip-wiki.encoders]]
+codec = "libx265"
+bitrate = 8880000
+preset = "veryfast"
